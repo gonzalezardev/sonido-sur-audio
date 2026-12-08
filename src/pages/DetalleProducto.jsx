@@ -1,47 +1,50 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { Container, Row, Col, Button, Badge, Spinner, Alert, Form } from "react-bootstrap";
-import { Helmet } from "react-helmet-async";
-import { FaShoppingCart, FaArrowLeft, FaCheck } from "react-icons/fa";
+import { Container, Row, Col, Button, Spinner, Alert, Form } from "react-bootstrap";
 import { doc, getDoc } from "firebase/firestore";
-import { db } from "../firebase/config";
-import productosLocales from "../data/productos.json";
+import { db } from "../firebase/config"; // Revisá que esta ruta coincida con tu proyecto
 import { useCarrito } from "../context/CarritoContext";
+import productosBackup from "../data/productosBackup.json";
 
 const DetalleProducto = () => {
   const { id } = useParams();
   const { addToCart } = useCarrito();
 
-  const [producto, setProducto] = useState(null);
-  const [loading, setLoading] = useState(true);
+  // Busca primero en el respaldo local para mostrarlo al instante
+  const productoLocal = productosBackup.find((item) => String(item.id) === String(id));
+
+  const [producto, setProducto] = useState(productoLocal || null);
+  const [loading, setLoading] = useState(!productoLocal);
   const [cantidad, setCantidad] = useState(1);
   const [agregado, setAgregado] = useState(false);
 
   useEffect(() => {
-    const obtenerProducto = async () => {
+    let activo = true;
+
+    const traerProducto = async () => {
       try {
-        setLoading(true);
         const docRef = doc(db, "productos", id);
         const docSnap = await getDoc(docRef);
 
-        if (docSnap.exists()) {
+        if (activo && docSnap.exists()) {
           setProducto({ id: docSnap.id, ...docSnap.data() });
-        } else {
-          const local = productosLocales.find((p) => p.id === id);
-          setProducto(local || null);
         }
-      } catch {
-        const local = productosLocales.find((p) => p.id === id);
-        setProducto(local || null);
+      } catch (error) {
+        console.error("Error al sincronizar detalle con Firestore:", error);
       } finally {
-        setLoading(false);
+        if (activo) setLoading(false);
       }
     };
 
-    obtenerProducto();
+    traerProducto();
+
+    return () => {
+      activo = false;
+    };
   }, [id]);
 
   const handleAgregar = () => {
+    if (!producto) return;
     addToCart(producto, Number(cantidad));
     setAgregado(true);
     setTimeout(() => setAgregado(false), 2000);
@@ -49,17 +52,18 @@ const DetalleProducto = () => {
 
   if (loading) {
     return (
-      <Container className="text-center my-5">
+      <Container className="py-5 text-center">
         <Spinner animation="border" variant="primary" />
+        <p className="mt-2 text-muted">Cargando producto...</p>
       </Container>
     );
   }
 
   if (!producto) {
     return (
-      <Container>
+      <Container className="py-5 text-center">
         <Alert variant="warning">Producto no encontrado.</Alert>
-        <Button as={Link} to="/productos" variant="outline-primary">
+        <Button as={Link} to="/productos" variant="primary">
           Volver al catálogo
         </Button>
       </Container>
@@ -67,68 +71,48 @@ const DetalleProducto = () => {
   }
 
   return (
-    <Container>
-      <Helmet>
-        <title>{producto.nombre} | Sonido Sur Audio</title>
-        <meta name="description" content={producto.descripcion} />
-      </Helmet>
-
-      <Button
-        as={Link}
-        to="/productos"
-        variant="link"
-        className="text-decoration-none ps-0 mb-3 d-inline-flex align-items-center gap-2"
-      >
-        <FaArrowLeft /> Volver al catálogo
+    <Container className="py-5">
+      <Button as={Link} to="/productos" variant="outline-secondary" className="mb-4">
+        ← Volver al catálogo
       </Button>
 
-      <Row className="g-4 bg-white p-4 rounded shadow-sm">
+      <Row className="g-4 align-items-center">
         <Col md={6}>
           <img
             src={producto.imagen}
             alt={producto.nombre}
-            className="img-fluid rounded w-100"
+            className="img-fluid rounded shadow-sm w-100"
             style={{ maxHeight: "420px", objectFit: "cover" }}
           />
         </Col>
-
-        <Col md={6} className="d-flex flex-column">
-          <div className="mb-2">
-            <Badge bg="secondary">{producto.categoria}</Badge>
-          </div>
-          <h2 className="fw-bold">{producto.nombre}</h2>
-          <p className="text-primary fs-3 fw-bold my-2">
+        <Col md={6}>
+          <span className="badge bg-primary text-uppercase mb-2">
+            {producto.categoria}
+          </span>
+          <h1 className="fw-bold mb-3">{producto.nombre}</h1>
+          <p className="text-muted mb-4">{producto.descripcion}</p>
+          <h2 className="fw-bold text-primary mb-4">
             ${Number(producto.precio).toLocaleString("es-AR")}
-          </p>
-          <p className="text-muted">{producto.descripcion}</p>
-          <p className="small text-secondary">Stock disponible: {producto.stock}</p>
+          </h2>
 
-          <div className="d-flex align-items-center gap-3 mt-auto pt-3">
+          <div className="d-flex align-items-center gap-3 mb-3">
             <Form.Control
               type="number"
-              min={1}
-              max={producto.stock || 10}
+              min="1"
               value={cantidad}
               onChange={(e) => setCantidad(Math.max(1, Number(e.target.value)))}
-              style={{ width: "80px" }}
-              aria-label="Cantidad"
+              style={{ width: "90px" }}
             />
-            <Button
-              variant={agregado ? "success" : "primary"}
-              onClick={handleAgregar}
-              className="d-flex align-items-center gap-2"
-            >
-              {agregado ? (
-                <>
-                  <FaCheck /> ¡Agregado!
-                </>
-              ) : (
-                <>
-                  <FaShoppingCart /> Agregar al carrito
-                </>
-              )}
+            <Button variant="primary" size="lg" onClick={handleAgregar}>
+              Agregar al carrito
             </Button>
           </div>
+
+          {agregado && (
+            <Alert variant="success" className="py-2 mt-2">
+              Producto agregado al carrito.
+            </Alert>
+          )}
         </Col>
       </Row>
     </Container>
