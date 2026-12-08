@@ -1,0 +1,56 @@
+[
+  {
+    "id": "1",
+    "nombre": "Controlador MIDI KeyLab 49",
+    "precio": 320000,
+    "categoria": "Teclados",
+    "stock": 8,
+    "imagen": "https://images.unsplash.com/photo-1598653222000-6b7b7a552625?auto=format&fit=crop&w=600&q=80",
+    "descripcion": "Controlador MIDI de 49 teclas sensibles a la velocidad, 8 pads retroiluminados y faders asignables."
+  },
+  {
+    "id": "2",
+    "nombre": "Interfaz de Audio 4x4 USB-C",
+    "precio": 245000,
+    "categoria": "Interfaces",
+    "stock": 5,
+    "imagen": "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=600&q=80",
+    "descripcion": "Interfaz de grabación profesional con preamplificadores de bajo ruido y latencia cero."
+  },
+  {
+    "id": "3",
+    "nombre": "Micrófono Condenser de Estudio",
+    "precio": 165000,
+    "categoria": "Micrófonos",
+    "stock": 12,
+    "imagen": "https://images.unsplash.com/photo-1590602846989-e99596d2a6ee?auto=format&fit=crop&w=600&q=80",
+    "descripcion": "Patrón polar cardioide ideal para voces, guitarras acústicas y podcasts en home studio."
+  },
+  {
+    "id": "4",
+    "nombre": "Auriculares de Monitoreo Cerrados",
+    "precio": 135000,
+    "categoria": "Auriculares",
+    "stock": 15,
+    "imagen": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80",
+    "descripcion": "Respuesta de frecuencia plana y aislamiento acústico para mezcla y grabación."
+  },
+  {
+    "id": "5",
+    "nombre": "Monitores de Estudio 5\" (Par)",
+    "precio": 480000,
+    "categoria": "Monitores",
+    "stock": 4,
+    "imagen": "https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=600&q=80",
+    "descripcion": "Monitores activos bi-amplificados con cono de kevlar de 5 pulgadas."
+  },
+  {
+    "id": "6",
+    "nombre": "Sintetizador Polifónico Compacto",
+    "precio": 650000,
+    "categoria": "Teclados",
+    "stock": 3,
+    "imagen": "https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=600&q=80",
+    "descripcion": "Motor de sonido analógico/digital con arpegiador, efectos integrados y presets editables."
+  }
+]
