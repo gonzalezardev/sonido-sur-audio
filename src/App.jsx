@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Navbar from "./components/Navbar.jsx";
+import { CarritoProvider } from "./context/CarritoContext";
+import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
 import Productos from "./pages/Productos";
@@ -10,22 +11,24 @@ import Carrito from "./pages/Carrito";
 
 function App() {
   return (
-    <BrowserRouter>
-      <div className="d-flex flex-column min-vh-100 bg-light">
-        <Navbar />
-        <div className="flex-grow-1">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/productos" element={<Productos />} />
-            <Route path="/producto/:id" element={<DetalleProducto />} />
-            <Route path="/nosotros" element={<Nosotros />} />
-            <Route path="/gestion" element={<Gestion />} />
-            <Route path="/carrito" element={<Carrito />} />
-          </Routes>
+    <CartProvider>
+      <BrowserRouter>
+        <div className="d-flex flex-column min-vh-100 bg-light">
+          <Navbar />
+          <div className="flex-grow-1">
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/productos" element={<Productos />} />
+              <Route path="/producto/:id" element={<DetalleProducto />} />
+              <Route path="/nosotros" element={<Nosotros />} />
+              <Route path="/gestion" element={<Gestion />} />
+              <Route path="/carrito" element={<Carrito />} />
+            </Routes>
+          </div>
+          <Footer />
         </div>
-        <Footer />
-      </div>
-    </BrowserRouter>
+      </BrowserRouter>
+    </CartProvider>
   );
 }
 
