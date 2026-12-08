@@ -5,7 +5,7 @@ const HeroSection = styled.section`
   background-color: #0f172a;
   color: #f8fafc;
   padding: 3.5rem 0;
-  border-bottom: 3px solid #f59e0b;
+  border-bottom: 3px solid #0d6efd;
 `;
 
 const TeamCard = styled(Card)`
@@ -27,7 +27,7 @@ const AvatarBox = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #f59e0b;
+  color: #f8fafc;
   font-size: 3rem;
   font-weight: 700;
   letter-spacing: 2px;
@@ -65,7 +65,7 @@ const Nosotros = () => {
     <main>
       <HeroSection>
         <Container>
-          <Badge bg="warning" text="dark" className="mb-2 text-uppercase">
+          <Badge bg="primary" className="mb-2 text-uppercase">
             Sobre la tienda
           </Badge>
           <h1 className="fw-bold display-6 mb-3">Nosotros</h1>
