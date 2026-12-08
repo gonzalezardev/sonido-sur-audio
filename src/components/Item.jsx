@@ -8,6 +8,7 @@ const ProductCard = styled(Card)`
   overflow: hidden;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   height: 100%;
+  background-color: #ffffff;
 
   &:hover {
     transform: translateY(-4px);
@@ -51,7 +52,7 @@ const Item = ({ producto }) => {
           {producto.nombre}
         </Card.Title>
         <Card.Text className="text-muted small flex-grow-1">
-          {producto.descripcion?.slice(0, 65)}...
+          {producto.descripcion ? `${producto.descripcion.slice(0, 65)}...` : ""}
         </Card.Text>
         <div className="d-flex justify-content-between align-items-center mt-3">
           <span className="fs-5 fw-bold text-dark">

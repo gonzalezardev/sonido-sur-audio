@@ -1,0 +1,26 @@
+[
+  {
+    "id": "1",
+    "nombre": "Auriculares de Estudio Pro",
+    "precio": 85000,
+    "categoria": "auriculares",
+    "imagen": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&q=80",
+    "descripcion": "Respuesta plana ideal para mezcla, grabación y monitoreo en estudio."
+  },
+  {
+    "id": "2",
+    "nombre": "Micrófono Condensador Estudio",
+    "precio": 120000,
+    "categoria": "microfonos",
+    "imagen": "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=500&q=80",
+    "descripcion": "Patrón cardioide de alta sensibilidad para voces e instrumentos acústicos."
+  },
+  {
+    "id": "3",
+    "nombre": "Interfaz de Audio USB 2x2",
+    "precio": 195000,
+    "categoria": "interfaces",
+    "imagen": "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=500&q=80",
+    "descripcion": "Preamplificadores de bajo ruido y conversión de 24-bit/192kHz."
+  }
+]

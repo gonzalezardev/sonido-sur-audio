@@ -150,7 +150,7 @@ const Gestion = () => {
       setShowModal(false);
     }
   };
-
+localStorage.removeItem("sonido_sur_productos_v1");
   return (
     <Container>
       <Helmet>
