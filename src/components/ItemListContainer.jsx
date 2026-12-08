@@ -1,101 +1,64 @@
 import { useEffect, useState } from "react";
-import { Row, Col, Spinner, Alert } from "react-bootstrap";
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "../firebase/config";
-import productosLocales from "../data/productos.json";
+import { Row, Col, Spinner } from "react-bootstrap";
 import Item from "./Item";
-import Buscador from "./Buscador";
-import Paginador from "./Paginador";
 
-const ITEMS_POR_PAGINA = 6;
+const CACHE_KEY = "sonido_sur_productos";
 
-const ItemListContainer = () => {
-  const [productos, setProductos] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [busqueda, setBusqueda] = useState("");
-  const [paginaActual, setPaginaActual] = useState(1);
+const ItemListContainer = ({ categoria }) => {
+  const [productos, setProductos] = useState(() => {
+    const cached = sessionStorage.getItem(CACHE_KEY);
+    return cached ? JSON.parse(cached) : [];
+  });
+  const [loading, setLoading] = useState(productos.length === 0);
 
   useEffect(() => {
-    const obtenerProductos = async () => {
+    // Si ya tenemos datos en caché, no bloqueamos la pantalla
+    if (productos.length > 0) {
+      setLoading(false);
+      return;
+    }
+
+    const fetchProductos = async () => {
       try {
-        setLoading(true);
         const querySnapshot = await getDocs(collection(db, "productos"));
-        if (!querySnapshot.empty) {
-          const docs = querySnapshot.docs.map((doc) => ({
-            id: doc.id,
-            ...doc.data()
-          }));
-          setProductos(docs);
-        } else {
-          setProductos(productosLocales);
-        }
-      } catch (err) {
-        console.warn("Usando catálogo local:", err.message);
-        setProductos(productosLocales);
+        const lista = querySnapshot.docs.map((doc) => ({
+          id: doc.id,
+          ...doc.data(),
+        }));
+        setProductos(lista);
+        sessionStorage.setItem(CACHE_KEY, JSON.stringify(lista));
+      } catch (error) {
+        console.error("Error al cargar productos:", error);
       } finally {
         setLoading(false);
       }
     };
 
-    obtenerProductos();
+    fetchProductos();
   }, []);
 
-  const productosFiltrados = productos.filter((prod) => {
-    const texto = busqueda.toLowerCase();
-    return (
-      prod.nombre.toLowerCase().includes(texto) ||
-      prod.categoria.toLowerCase().includes(texto)
-    );
-  });
-
-  const totalPaginas = Math.ceil(productosFiltrados.length / ITEMS_POR_PAGINA);
-  const indiceInicio = (paginaActual - 1) * ITEMS_POR_PAGINA;
-  const productosVisibles = productosFiltrados.slice(
-    indiceInicio,
-    indiceInicio + ITEMS_POR_PAGINA
-  );
-
-  const handleBusqueda = (valor) => {
-    setBusqueda(valor);
-    setPaginaActual(1);
-  };
+  const productosFiltrados = categoria
+    ? productos.filter((p) => p.categoria === categoria)
+    : productos;
 
   if (loading) {
     return (
-      <div className="text-center my-5">
-        <Spinner animation="border" variant="primary" role="status" />
-        <p className="mt-2 text-muted">Cargando catálogo...</p>
+      <div className="d-flex justify-content-center align-items-center py-5">
+        <Spinner animation="border" variant="warning" />
       </div>
     );
   }
 
-  if (error) {
-    return <Alert variant="danger">{error}</Alert>;
-  }
-
   return (
-    <>
-      <Buscador busqueda={busqueda} setBusqueda={handleBusqueda} />
-
-      {productosVisibles.length === 0 ? (
-        <Alert variant="info">No se encontraron productos para "{busqueda}".</Alert>
-      ) : (
-        <Row className="g-4">
-          {productosVisibles.map((producto) => (
-            <Col key={producto.id} xs={12} md={6} lg={4}>
-              <Item producto={producto} />
-            </Col>
-          ))}
-        </Row>
-      )}
-
-      <Paginador
-        paginaActual={paginaActual}
-        totalPaginas={totalPaginas}
-        setPaginaActual={setPaginaActual}
-      />
-    </>
+    <Row xs={1} sm={2} md={3} lg={4} className="g-4">
+      {productosFiltrados.map((producto) => (
+        <Col key={producto.id}>
+          <Item producto={producto} />
+        </Col>
+      ))}
+    </Row>
   );
 };
 
