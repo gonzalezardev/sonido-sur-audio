@@ -11,7 +11,7 @@ import Carrito from "./pages/Carrito";
 
 function App() {
   return (
-    <CartProvider>
+    <CarritoProvider>
       <BrowserRouter>
         <div className="d-flex flex-column min-vh-100 bg-light">
           <Navbar />
@@ -28,7 +28,7 @@ function App() {
           <Footer />
         </div>
       </BrowserRouter>
-    </CartProvider>
+    </CarritoProvider>
   );
 }
 
